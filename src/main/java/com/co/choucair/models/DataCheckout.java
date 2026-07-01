@@ -2,36 +2,39 @@ package com.co.choucair.models;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.cucumber.datatable.DataTable;
-import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 
-public class UserLoombokData {
+public class DataCheckout {
 
-    String user;
-    String pass;
+    String firstname;
+    String lastname;
+    String codepost;
 
-    public static List<UserLoombokData> setData(DataTable table){
-        List<UserLoombokData> data = new ArrayList<>();
+    public static List<DataCheckout> setData(DataTable table){
+        List<DataCheckout> data = new ArrayList<>();
         List<Map<String, String>> mapList = table.asMaps();
         for (Map<String, String> map : mapList) {
-            data.add(new ObjectMapper().convertValue(map, UserLoombokData.class));
+            data.add(new ObjectMapper().convertValue(map, DataCheckout.class));
         }
         return data;
     }
 
-    public String getUser(){return user; }
-
-    public void setUser(String user) {
-        this.user = user;
+    public String getFirstname(){return firstname ; }
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
     }
 
-    public String getPass(){return pass; }
+    public String getLastname(){return lastname; }
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
 
-    public void setPass(String pass) {
-        this.pass = pass;
+    public String getCodepost(){return codepost; }
+    public void setCodepost(String codepost){
+        this.codepost = codepost;
     }
 }

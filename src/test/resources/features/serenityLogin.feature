@@ -1,11 +1,18 @@
-Feature: login test
+# Autor: lmoralese@choucairtesting.com
+#
+@login
+Feature: Inicio de sesión
 
-  Scenario Outline: testing the successful login
-    Given the user is on the serenity demo page
-    When attempts to log in
-      | user   | pass   |
-      | <user> | <pass> |
+
+  @InicioDeSesión
+  Scenario Outline: Iniciar sesión con usuario valido
+    Given Que el usuario requiere ingresar a la pagina
+    When El usuario ingresa sus credenciales usuario
+      | usuario    | contraseña |
+      | <username> | <password> |
+    And se da clic en el boton de Acceso
     Then validate the text on screen <message>
+    #Then validate the text on screen <message>
     Examples:
-      | user  | pass     | message   |
-      | admin | serenity | Dashboard |
+      | usuario | contraseña | message   |
+      | Admin   | admin123   | Dashboard |

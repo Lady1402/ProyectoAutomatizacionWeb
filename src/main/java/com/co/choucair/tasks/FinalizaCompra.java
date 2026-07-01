@@ -5,19 +5,18 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
-import net.serenitybdd.screenplay.actions.SendKeys;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
-public class SeleccionaCarrito implements Task {
+public class FinalizaCompra implements Task {
 
-    public SeleccionaCarrito() {
+    public FinalizaCompra() {
 
     }
 
-    public static SeleccionaCarrito verCarritoDeCompras(){
-        return Tasks.instrumented(SeleccionaCarrito.class);
+    public static FinalizaCompra finalizaCompraYRetornaAlHome(){
+        return Tasks.instrumented(FinalizaCompra.class);
     }
 
     @Override
@@ -28,8 +27,18 @@ public class SeleccionaCarrito implements Task {
             throw new RuntimeException(e);
         }
         actor.attemptsTo(
-                WaitUntil.the(LoginPage.BTN_CAR, isVisible()).forNoMoreThan(10).seconds(),
-                Click.on(LoginPage.BTN_CAR));
+                WaitUntil.the(LoginPage.BTN_FINISSH, isVisible()).forNoMoreThan(10).seconds(),
+                Click.on(LoginPage.BTN_FINISSH));
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        actor.attemptsTo(
+                WaitUntil.the(LoginPage.BTN_BACK_HOME, isVisible()).forNoMoreThan(10).seconds(),
+                Click.on(LoginPage.BTN_BACK_HOME)
+        );
+
         try {
             Thread.sleep(2000);
         } catch (InterruptedException e) {

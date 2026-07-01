@@ -7,12 +7,12 @@ import org.junit.runner.RunWith;
 
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
-        features = "src/test/resources/features/CompraExitosaSteps.feature",
+        features = "src/test/resources/features/CompraCanceladaSteps.feature",
         glue = "com.co.choucair.stepdefinitions",
-        tags = "@CompraDeProductos",
+        tags = "@CompraDeProductosCancelada",
         snippets = CucumberOptions.SnippetType.CAMELCASE
 )
-public class CompraExitosa {
-    public CompraExitosa(){
+public class CompraCancelada {
+    public CompraCancelada(){
     }
 }

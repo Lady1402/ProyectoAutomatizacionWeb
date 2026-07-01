@@ -7,9 +7,12 @@ import org.junit.runner.RunWith;
 
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
-        features = "src/test/resources/features/serenityLogin.feature",
+        features = "src/test/resources/features/Login.feature",
         glue = "com.co.choucair.stepdefinitions",
+        tags = "@InicioDeSesión",
         snippets = CucumberOptions.SnippetType.CAMELCASE
 )
-public class SerenityLoginRunner {
+public class LoginRunner {
+    public LoginRunner(){
+    }
 }

@@ -1,23 +1,21 @@
 package com.co.choucair.tasks;
 
-import com.co.choucair.models.UserLoombokData;
 import com.co.choucair.userinterfaces.LoginPage;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
-import net.serenitybdd.screenplay.actions.SendKeys;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
-public class SeleccionaCarrito implements Task {
+public class SeleccionaProductos implements Task {
 
-    public SeleccionaCarrito() {
+    public SeleccionaProductos() {
 
     }
-
-    public static SeleccionaCarrito escogeProducto(){
-        return Task.instrumented(SeleccionaCarrito.class);
+    public static SeleccionaProductos escogeProducto(){
+        return Tasks.instrumented(SeleccionaProductos.class);
     }
 
     @Override
@@ -36,10 +34,5 @@ public class SeleccionaCarrito implements Task {
             throw new RuntimeException(e);
         }
 
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
     }
 }

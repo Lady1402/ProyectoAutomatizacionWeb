@@ -2,22 +2,19 @@ package com.co.choucair.tasks;
 
 import com.co.choucair.models.UserLoombokData;
 import com.co.choucair.userinterfaces.LoginPage;
-import net.serenitybdd.core.steps.Instrumented;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.SendKeys;
 import net.serenitybdd.screenplay.waits.WaitUntil;
-import org.apache.logging.log4j.core.config.Scheduled;
-
 
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
-public class CompraExitosa implements Task {
+public class CompraExitosacopia implements Task {
 
     UserLoombokData userLoombokData;
 
-    public CompraExitosa() {
+    public CompraExitosacopia() {
 
     }
 
